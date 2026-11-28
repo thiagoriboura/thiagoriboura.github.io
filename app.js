@@ -54,6 +54,7 @@
   };
 
   const foot = () => `<footer class="site-foot"><a href="mailto:${ABOUT.email}">Email</a><a href="${ABOUT.linkedin}" target="_blank" rel="noopener">LinkedIn</a></footer>`;
+  const brand = () => `<div class="brand"><h1 class="brand-n">RIBAS</h1><p class="brand-d">Creative Director &amp; Brand Design</p></div>`;
   const capText = p => `${p.title} — ${p.client}, ${p.year}`;
 
   // ---------- DECK: covers stacked from bottom-left (near) to top-right (far); wheel moves along it ----------
@@ -61,7 +62,7 @@
     root.classList.add("deck-on");
     lenis?.stop();   // the deck uses the wheel itself; the page doesn't scroll here
     const N = PROJECTS.length;
-    app.innerHTML = `<div class="deck">${PROJECTS.map(p => `<a class="dk" href="#/${p.slug}" data-cap="${esc(capText(p))}">
+    app.innerHTML = brand() + `<div class="deck">${PROJECTS.map(p => `<a class="dk" href="#/${p.slug}" data-cap="${esc(capText(p))}">
       <span class="dk-b dk-b1"><img src="${p.cover}" alt=""></span><span class="dk-b dk-b2"><img src="${p.cover}" alt=""></span>
       <span class="dk-face"><img class="cv" src="${p.cover}" alt="${esc(p.title)}" style="object-position:${p.pos || "center"}">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ""}</span></a>`).join("")}</div>`;
     const deck = app.querySelector(".deck"), cards = [...deck.children];
@@ -135,7 +136,7 @@
 
   // ---------- STACK (phones / narrow) ----------
   function renderStack() {
-    app.innerHTML = `<section class="stack">${PROJECTS.map(p => `<a class="thumb" href="#/${p.slug}"><div class="frame"><img src="${p.cover}" alt="${esc(p.title)}" loading="lazy" style="object-position:${p.pos || "center"}">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ""}</div><div class="cap"><span>${esc(p.title)}</span><span>${esc(p.client)}, ${esc(p.year)}</span></div></a>`).join("")}</section>${foot()}`;
+    app.innerHTML = brand() + `<section class="stack">${PROJECTS.map(p => `<a class="thumb" href="#/${p.slug}"><div class="frame"><img src="${p.cover}" alt="${esc(p.title)}" loading="lazy" style="object-position:${p.pos || "center"}">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ""}</div><div class="cap"><span>${esc(p.title)}</span><span>${esc(p.client)}, ${esc(p.year)}</span></div></a>`).join("")}</section>${foot()}`;
     reveals();
     // the thumb in the middle of the screen plays its loop
     const mid = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector("video"); if (!v) return; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().then(() => v.classList.add("on")).catch(() => {}); } else { v.pause(); v.classList.remove("on"); } }), { rootMargin: "-35% 0px -35% 0px" });

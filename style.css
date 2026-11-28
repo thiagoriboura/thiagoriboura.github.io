@@ -185,3 +185,9 @@ html.deck-on, html.deck-on body { overflow: hidden; height: 100svh; }
 @media (prefers-reduced-motion: reduce) {
   .reveal-t, .reveal-m, .thumb .frame, .split .ln > span { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
 }
+
+/* name block, top-left of the home */
+.brand { position: relative; z-index: 5; padding: 92px var(--edge) 0; pointer-events: none; }
+.deck-on .brand { position: fixed; top: 0; left: 0; }
+.brand-n { font: 400 clamp(88px, 15vw, 260px)/.82 "Bebas Neue", Impact, sans-serif; letter-spacing: -.005em; color: #f1f0ee; margin: 0; }
+.brand-d { margin: clamp(14px, 1.6vw, 28px) 0 0 .04em; font: 500 clamp(13px, 1.15vw, 18px)/1.2 var(--f); letter-spacing: .06em; text-transform: uppercase; color: #f1f0ee; }
