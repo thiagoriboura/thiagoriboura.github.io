@@ -16,7 +16,10 @@
   // smooth inertial scrolling
   let lenis = null;
   if (!reduce && window.Lenis && fine) {
-    lenis = new Lenis({ autoRaf: true, lerp: .15 });
+    lenis = new Lenis({ lerp: .15 });
+    // drive Lenis every frame (this version has no autoRaf); without this the wheel is swallowed and the page never moves
+    const tick = t => { lenis.raf(t); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
     // page height changes on every route and as images load: keep Lenis's scroll limit in sync
     new ResizeObserver(() => lenis.resize()).observe(app);
   }
