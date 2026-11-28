@@ -76,6 +76,28 @@ PROJECTS.push(
       "28283acb-6786-4494-a4bd-c1475075b253/versace-07.webp", "afab8196-c08f-450e-9493-fe8526a28e94/versace-08.webp", "38877e85-7ed6-4a91-98b6-b52c089602db/versace-09.png",
       "4f8d9c6f-8961-463a-99c1-4e91898af1f2/versace-10.png", "3d397169-ded7-467a-8a29-7470c4c8c862/versace-11.png", "59400447-fd49-4eb3-8f74-3da194fcfa11/versace-12.png",
       "b8cce750-b435-405c-b33f-566e6b553923/versace-13.png"]).map(full))
+  },
+  {
+    slug: "citroen-ec4", title: "Citroën ë-C4", client: "Spec commercial", year: "2026",
+    scope: "AI Film · Art Direction · Edit", role: "Creative Direction, Art Direction, AI Production, Edit",
+    cover: "media/citroen/citroen-13.webp", loop: "media/citroen/citroen-film.mp4",
+    intro: "The City at Another Pace. A 45-second AI-generated film, planned like a live-action production.",
+    text: [
+      ["Overview", "The City at Another Pace. A 45-second spec commercial in which a couple drives through a Brazilian city from golden hour to night, in the electric Citroën ë-C4. The film has no shoot, no crew and no real car. Every frame was generated with AI and planned like a live-action production. Tools: Magnific, Claude, Suno and CapCut."],
+      ["The idea", "The light tells the story. The film moves through three acts, each with its own color temperature: sunset on an elevated road under a cable-stayed bridge, warm and hazy; blue hour on wet avenues and a tunnel, cool blue cut by sodium lamps; and night on a rooftop parking deck above the city, lit by a single street lamp. The grey-green of the car and the woman's rust sweater keep the palette consistent across all three."],
+      ["Art direction", "Every frame was written for real equipment: ARRI Alexa 35 with Canon K35 primes for interiors and close shots, IMAX 65mm for wide shots and car hero shots, and Kodak Vision3 250D for day and 500T for night, with visible grain. Lens, camera height and light were defined before anything else."],
+      ["Process", "It started with reference sheets: one for the car, covering every angle of the 2024 facelift, one for its details, one for each character and one for each of the three locations. Next came empty plates, one per framing, with lens, height and light locked before the car or the cast was placed in. The car and the couple were then composited into the approved plates, about 25 frames in all, including lived-in product inserts of the seats, steering wheel and console."],
+      ["Motion and edit", "Each clip has a single camera move: drone descents, low tracking shots, orbits, push-ins. The camera carries the energy and the car stays consistent. Prompting for radial motion blur on the spokes fixed the frozen-wheel problem. Clips were generated at 5 seconds, with 1.5 to 3 seconds kept from each, and cut to an original Suno track at 118 bpm, with speed ramps, a flash transition from sunset into night, grade and grain. The closing logo is the official brand file, placed in the edit."],
+      ["Human and AI", "Human: concept, script, art direction, camera and lens choices, character and location design, approval of every frame, edit, grade and sound design. AI: image and video generation (Magnific), music generation (Suno), and production support from Claude for the prompt library, storyboard and edit plan. Submitted to the AI Creative Festival 2026 (Human), in the Commercial Film and Spec Ad categories."]
+    ],
+    note: "Self-initiated spec work, not commissioned by or affiliated with Citroën.",
+    media: media([full("media/citroen/citroen-film.mp4"),
+      full("media/citroen/citroen-01.webp"), "media/citroen/citroen-02.webp", "media/citroen/citroen-03.webp",
+      "media/citroen/citroen-04.webp", "media/citroen/citroen-05.webp", "media/citroen/citroen-06.webp", "media/citroen/citroen-07.webp",
+      "media/citroen/citroen-08.webp", "media/citroen/citroen-09.webp", full("media/citroen/citroen-10.webp"),
+      "media/citroen/citroen-11.webp", "media/citroen/citroen-12.webp", full("media/citroen/citroen-13.webp"),
+      "media/citroen/citroen-14.webp", "media/citroen/citroen-15.webp", full("media/citroen/citroen-16.webp"),
+      "media/citroen/citroen-17.webp", "media/citroen/citroen-18.webp", full("media/citroen/citroen-19.webp"), full("media/citroen/citroen-20.webp")])
   }
 );
 
