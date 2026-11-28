@@ -118,3 +118,7 @@ const ABOUT = {
 
 // Citroën em primeiro na home
 PROJECTS.unshift(...PROJECTS.splice(PROJECTS.findIndex(p => p.slug === "citroen-ec4"), 1));
+
+// Projetos escondidos do site (os dados continuam aqui). Para mostrar de novo, tire o slug da lista.
+const HIDDEN = ["eve", "urbio"];
+for (let i = PROJECTS.length - 1; i >= 0; i--) if (HIDDEN.includes(PROJECTS[i].slug)) PROJECTS.splice(i, 1);
