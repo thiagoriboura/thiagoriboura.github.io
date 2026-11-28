@@ -15,7 +15,11 @@
 
   // smooth inertial scrolling
   let lenis = null;
-  if (!reduce && window.Lenis && fine) lenis = new Lenis({ autoRaf: true, lerp: .15 });
+  if (!reduce && window.Lenis && fine) {
+    lenis = new Lenis({ autoRaf: true, lerp: .15 });
+    // page height changes on every route and as images load: keep Lenis's scroll limit in sync
+    new ResizeObserver(() => lenis.resize()).observe(app);
+  }
 
   // loading bar
   const bar = document.querySelector(".loadbar"), fill = bar.firstChild;
@@ -52,6 +56,7 @@
   // ---------- DECK: covers stacked from bottom-left (near) to top-right (far); wheel moves along it ----------
   function renderDeck() {
     root.classList.add("deck-on");
+    lenis?.stop();   // the deck uses the wheel itself; the page doesn't scroll here
     const N = PROJECTS.length;
     app.innerHTML = `<div class="deck">${PROJECTS.map(p => `<a class="dk" href="#/${p.slug}" data-cap="${esc(capText(p))}">
       <span class="dk-b dk-b1"><img src="${p.cover}" alt=""></span><span class="dk-b dk-b2"><img src="${p.cover}" alt=""></span>
@@ -121,7 +126,7 @@
       setTimeout(() => { location.hash = c.getAttribute("href"); }, 850);
     });
     on(window, "resize", req);
-    cleanup.push(() => { cancelAnimationFrame(raf); root.classList.remove("deck-on"); deckHot = null; cap.classList.remove("on"); });
+    cleanup.push(() => { cancelAnimationFrame(raf); root.classList.remove("deck-on"); deckHot = null; cap.classList.remove("on"); lenis?.start(); });
     place();
   }
 
@@ -233,7 +238,7 @@
   let last = null;
   function render() {
     cleanup.forEach(f => f()); cleanup = [];
-    lenis ? lenis.scrollTo(0, { immediate: true }) : scrollTo(0, 0);
+    lenis ? lenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0);
     const slug = location.hash.replace(/^#\/?/, "");
     const home = !slug, list = root.classList.contains("view-list");
     toggle.classList.toggle("hide", !home);
@@ -244,6 +249,7 @@
     else if (p) renderProject(p);
     else { document.title = "RIBAS — Creative Director & Brand Design"; list ? renderList() : deckOK() ? renderDeck() : renderStack(); }
     loading();
+    lenis?.resize();
     last = slug;
   }
   function route() {
