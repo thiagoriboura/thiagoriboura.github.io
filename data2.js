@@ -117,3 +117,6 @@ const ABOUT = {
   email: "thigil.riboura@gmail.com",
   linkedin: "https://www.linkedin.com/in/thiagoriboura/"
 };
+
+// Citroën em primeiro na home
+PROJECTS.unshift(...PROJECTS.splice(PROJECTS.findIndex(p => p.slug === "citroen-ec4"), 1));
