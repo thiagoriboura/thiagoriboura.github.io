@@ -151,10 +151,12 @@ PROJECTS.splice(1, 0, {
   media: media([
     { ...full("https://player.vimeo.com/video/1253070218"), embedTitle: "TIME HAS A BEAT – Full Film" },
     full("media/casio-daft-punk/lcd-stage.webp"),
-    "media/casio-daft-punk/analog-gold.webp",
-    "media/casio-daft-punk/digital-silver.webp",
+    "media/casio-daft-punk/glass-stage.webp",
+    "media/casio-daft-punk/equalizer-stage.webp",
+    full("media/casio-daft-punk/core-stage.webp"),
     full("media/casio-daft-punk/sequencer-detail.webp"),
-    full("media/casio-daft-punk/beat-01.webp")
+    full("media/casio-daft-punk/packshot.webp"),
+    full("media/casio-daft-punk/encore.webp")
   ])
 });
 
