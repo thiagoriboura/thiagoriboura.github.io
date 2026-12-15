@@ -114,6 +114,8 @@ html.deck-on, html.deck-on body { overflow: hidden; height: 100svh; }
 .p-body figure { overflow: hidden; background: #121212; }
 .p-body img, .p-body video { width: 100%; height: auto; }
 .p-body img { cursor: zoom-in; }
+.p-body figcaption { padding: 12px 16px; }
+.p-body iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .pn { display: flex; justify-content: space-between; margin: var(--s4) var(--edge) 0; padding-top: clamp(20px, 2vw, 36px); border-top: 1px solid rgba(242,242,242,.4); font: 400 clamp(18px, 1.53vw, 28px)/1.2 var(--f); color: var(--hi); }
 .pn a { display: inline-flex; align-items: center; gap: .35em; }
 .pn .ar { display: inline-block; transition: transform .3s var(--ease); }

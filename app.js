@@ -203,7 +203,12 @@
     const half = Math.ceil(paras.length / 2);
     const col = list => list.map(t => `<p>${esc(t)}</p>`).join("");
     let k = 0;
-    const fig = m => { const n = k++; return `<figure class="reveal-m">${m.video ? `<video muted loop playsinline preload="none" data-src="${m.src}"></video>` : `<img src="${m.src}" alt="${esc(p.title)} — ${n + 1}" loading="${n < 2 ? "eager" : "lazy"}">`}</figure>`; };
+    const fig = m => {
+      if (m.embedTitle) {
+        return `<figure><figcaption>${esc(m.embedTitle)}</figcaption><iframe src="${esc(m.src)}" title="${esc(m.embedTitle)}" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>`;
+      }
+      const n = k++; return `<figure class="reveal-m">${m.video ? `<video muted loop playsinline preload="none" data-src="${m.src}"></video>` : `<img src="${m.src}" alt="${esc(p.title)} — ${n + 1}" loading="${n < 2 ? "eager" : "lazy"}">`}</figure>`;
+    };
     app.innerHTML = `<article>
       <header class="p-head">
         <a class="back" href="#/" aria-label="Back to work"><svg width="44" height="20" viewBox="0 0 44 20"><path d="M10 1.5 1.5 10l8.5 8.5 1.4-1.4L5.3 11H43V9H5.3l6.6-6.1z"/></svg></a>

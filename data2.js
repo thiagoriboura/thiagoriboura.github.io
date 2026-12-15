@@ -119,6 +119,23 @@ const ABOUT = {
 // Citroën em primeiro na home
 PROJECTS.unshift(...PROJECTS.splice(PROJECTS.findIndex(p => p.slug === "citroen-ec4"), 1));
 
+PROJECTS.unshift({
+  slug: "bad-generations", title: "BAD GENERATIONS", client: "Human Academy", year: "2026",
+  scope: "Mockumentary · AI filmmaking", role: "Creative Direction · AI Production · Editing",
+  cover: "media/bad-generations/milo-cover.webp",
+  intro: "The first two episodes of a four-part mockumentary series about rejected AI characters.",
+  text: [
+    ["", "BAD GENERATIONS is a four-episode mockumentary series about AI-generated characters who get one last interview before they are deleted. The first two episodes introduce Michael and Milo. Michael was made for a bank campaign until someone noticed his extra finger. Milo was cast in a children's film, but his appearance keeps changing between scenes."],
+    ["", "The series borrows the language of an intimate documentary. An interviewer stays off camera, a sound technician adjusts a microphone, and small pauses give the characters room to think. The awkwardness is funny at first. Then it starts to feel like a goodbye."],
+    ["", "The production had to keep each character recognizable while making specific errors visible on cue. Michael's six-fingered hand needed to hold up in close-up. Milo's nose, teeth, and fur change across versions while the rest of his design stays familiar."],
+    ["", "The process began with the story, dialogue, and scripts, then moved into character sheets, location design, and storyboarding. Keyframes developed with Google Gemini guided the performances in Google Flow. In post-production, I shaped the interviews through editing, music, and the final visual and sound treatment."]
+  ],
+  media: media([
+    { ...full("https://player.vimeo.com/video/1253267184"), embedTitle: "Episode 1 – Meet Michael" },
+    { ...full("https://player.vimeo.com/video/1255455345"), embedTitle: "Episode 2 – Meet Milo" }
+  ])
+});
+
 // Projetos escondidos do site (os dados continuam aqui). Para mostrar de novo, tire o slug da lista.
 const HIDDEN = ["eve", "urbio"];
 for (let i = PROJECTS.length - 1; i >= 0; i--) if (HIDDEN.includes(PROJECTS[i].slug)) PROJECTS.splice(i, 1);
