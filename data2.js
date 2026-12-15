@@ -136,6 +136,28 @@ PROJECTS.unshift({
   ])
 });
 
+PROJECTS.splice(1, 0, {
+  slug: "casio-daft-punk", title: "CASIO × DAFT PUNK", client: "Spec collaboration", year: "2026",
+  scope: "Product Concept · Art Direction · Short Film", role: "Creative Direction · Product Design · AI Filmmaking · Editing",
+  cover: "media/casio-daft-punk/cover.webp",
+  intro: "TIME HAS A BEAT. A fictional digital watch reimagined as an instrument for making music.",
+  text: [
+    ["", "TIME HAS A BEAT imagines a collaboration between Casio and Daft Punk. The BEAT-01 is a fictional digital watch built around a simple idea: what if you could play time? The familiar LCD becomes a tempo display, and four physical buttons turn the watch into a pocket sequencer."],
+    ["", "The film stages an electronic performance inside the world of the watch. Circuit boards become industrial sets, and close-ups of gloved hands connect the instruments to the hardware. The final wide shot brings the gold and silver editions together."],
+    ["", "Gold takes the synths and the low end. Silver handles percussion and digital sequences. Amber and ice-blue lighting carry those roles from the performance to the two finishes of the watch."],
+    ["", "The project began with the BEAT-01 design and a visual storyboard. Product and character references guided the AI-generated shots, from the instrument details to the watch close-ups. The final edit cuts between the performance and the hardware in time with the music."]
+  ],
+  note: "Independent concept for a fictional collaboration.",
+  media: media([
+    { ...full("https://player.vimeo.com/video/1253070218"), embedTitle: "TIME HAS A BEAT – Full Film" },
+    full("media/casio-daft-punk/lcd-stage.webp"),
+    "media/casio-daft-punk/analog-gold.webp",
+    "media/casio-daft-punk/digital-silver.webp",
+    full("media/casio-daft-punk/sequencer-detail.webp"),
+    full("media/casio-daft-punk/beat-01.webp")
+  ])
+});
+
 // Projetos escondidos do site (os dados continuam aqui). Para mostrar de novo, tire o slug da lista.
 const HIDDEN = ["eve", "urbio"];
 for (let i = PROJECTS.length - 1; i >= 0; i--) if (HIDDEN.includes(PROJECTS[i].slug)) PROJECTS.splice(i, 1);
