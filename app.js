@@ -4,14 +4,11 @@
   const toggle = document.querySelector(".toggle");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const deckOK = () => fine && innerWidth >= 900;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let cleanup = [];
   const on = (t, e, f, o) => { t.addEventListener(e, f, o); cleanup.push(() => t.removeEventListener(e, f, o)); };
-  const cap = document.createElement("div"); cap.className = "cur-cap"; cap.setAttribute("aria-hidden", "true");
-  let deckHot = null;
 
-  try { if (localStorage.getItem("rb-view") === "list") root.classList.add("view-list"); } catch (e) {}
+  try { if (localStorage.getItem("rb-work-view") === "list") root.classList.add("view-list"); } catch (e) {}
 
   // smooth inertial scrolling
   let lenis = null;
@@ -55,93 +52,38 @@
 
   const foot = () => `<footer class="site-foot"><a href="mailto:${ABOUT.email}">Email</a><a href="${ABOUT.linkedin}" target="_blank" rel="noopener">LinkedIn</a></footer>`;
   const brand = () => `<div class="brand"><h1 class="brand-n">RIBAS</h1><p class="brand-d">Creative Director &amp; Brand Design</p></div>`;
-  const capText = p => `${p.title} — ${p.client}, ${p.year}`;
 
-  // ---------- DECK: covers stacked from bottom-left (near) to top-right (far); wheel moves along it ----------
-  function renderDeck() {
-    root.classList.add("deck-on");
-    lenis?.stop();   // the deck uses the wheel itself; the page doesn't scroll here
-    const N = PROJECTS.length;
-    app.innerHTML = brand() + `<div class="deck">${PROJECTS.map(p => `<a class="dk" href="#/${p.slug}" data-cap="${esc(capText(p))}">
-      <span class="dk-b dk-b1"><img src="${p.cover}" alt=""></span><span class="dk-b dk-b2"><img src="${p.cover}" alt=""></span>
-      <span class="dk-face"><img class="cv" src="${p.cover}" alt="${esc(p.title)}" style="object-position:${p.pos || "center"}">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ""}</span></a>`).join("")}</div>`;
-    const deck = app.querySelector(".deck"), cards = [...deck.children];
-    const lift = cards.map(() => 0), geo = cards.map(() => null);
-    let pos = 4 % N, cur = pos, hot = -1, raf = 0, opening = false, mx = -1, my = -1;
-    const place = () => {
-      raf = 0;
-      const W = innerWidth, H = innerHeight, ch = H * .368, cw = ch * 1.28;
-      deck.style.setProperty("--cw", cw + "px");
-      cur += (pos - cur) * (reduce ? 1 : .06);
-      let moving = Math.abs(pos - cur) > .0005;
-      const SK = Math.tan(12 * Math.PI / 180);
-      cards.forEach((c, i) => {
-        let d = ((i - cur) % N + N) % N; if (d >= N / 2) d -= N;
-        lift[i] += ((i === hot ? 1 : 0) - lift[i]) * .14;
-        if (Math.abs((i === hot ? 1 : 0) - lift[i]) > .002) moving = true;
-        if (opening) return;
-        const cx = W * .5 + d * W * .05, cy = H * .5 - d * H * .088;
-        const sl = lift[i] * cw * .42;
-        const x = cx - cw / 2 + sl, y = cy - ch / 2 - cw / 2 * SK + sl * SK;
-        const op = d < -6.5 ? Math.max(0, 1 + (d + 6.5) / 1.2) : d > 6 ? Math.max(0, 1 - (d - 6) / 2.5) : 1;
-        c.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) skewY(12deg)`;
-        c.style.opacity = op.toFixed(3);
-        c.style.zIndex = Math.round(1000 - d * 10);
-        c.style.pointerEvents = "none";
-        geo[i] = { x: cx - cw / 2, y: cy - ch / 2 - cw / 2 * SK, w: cw, h: ch, sk: SK, z: Math.round(1000 - d * 10), on: op > .5 };
-      });
-      if (moving) raf = requestAnimationFrame(place);
-    };
-    const req = () => { if (!raf) raf = requestAnimationFrame(place); };
-    const setHot = n => {
-      if (n === hot) return;
-      if (hot >= 0) { const c = cards[hot], v = c.querySelector("video"); c.classList.remove("hot"); if (v) { v.pause(); v.classList.remove("on"); } }
-      hot = n; deckHot = hot >= 0 ? cards[hot] : null;
-      if (hot >= 0) { const c = cards[hot], v = c.querySelector("video"); c.classList.add("hot"); if (v) { if (!v.src) v.src = v.dataset.src; v.play().then(() => v.classList.add("on")).catch(() => {}); } }
-      req();
-    };
-    const hit = () => {
-      let best = -1, bz = -1;
-      geo.forEach((g, i) => {
-        if (!g || !g.on || g.z <= bz) return;
-        const dx = mx - g.x; if (dx < 0 || dx > g.w) return;
-        const top = g.y + dx * g.sk;
-        if (my >= top && my <= top + g.h) { best = i; bz = g.z; }
-      });
-      return best;
-    };
-    on(window, "wheel", e => { if (opening) return; pos += (e.deltaY + e.deltaX) * .0028; req(); requestAnimationFrame(() => setHot(hit())); }, { passive: true });
-    on(window, "keydown", e => {
-      if (opening) return;
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") { pos = Math.round(pos) + 1; req(); }
-      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { pos = Math.round(pos) - 1; req(); }
-    });
-    on(window, "mousemove", e => { if (opening) return; mx = e.clientX; my = e.clientY; setHot(e.target.closest(".head") ? -1 : hit()); });
-    on(document, "mouseleave", () => setHot(-1));
-    on(deck, "click", e => {
-      e.preventDefault();
-      if (hot < 0 || opening) return;
-      const c = cards[hot];
-      if (e.metaKey || e.ctrlKey) { open(c.href, "_blank"); return; }
-      opening = true; c.classList.add("picked"); deck.classList.add("opening"); cap.classList.remove("on");
-      const W = innerWidth, H = innerHeight, cw = parseFloat(deck.style.getPropertyValue("--cw")) || 300, ch = cw / 1.28, s = Math.min(1.3, (H * .62) / ch);
-      c.style.transformOrigin = "50% 50%";
-      c.style.transform = `translate(${(W - cw) / 2}px,${(H - ch) / 2}px) skewY(0deg) scale(${s.toFixed(3)})`;
-      setTimeout(() => { location.hash = c.getAttribute("href"); }, 850);
-    });
-    on(window, "resize", req);
-    cleanup.push(() => { cancelAnimationFrame(raf); root.classList.remove("deck-on"); deckHot = null; cap.classList.remove("on"); lenis?.start(); });
-    place();
-  }
-
-  // ---------- STACK (phones / narrow) ----------
-  function renderStack() {
-    app.innerHTML = brand() + `<section class="stack">${PROJECTS.map(p => `<a class="thumb" href="#/${p.slug}"><div class="frame"><img src="${p.cover}" alt="${esc(p.title)}" loading="lazy" style="object-position:${p.pos || "center"}">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ""}</div><div class="cap"><span>${esc(p.title)}</span><span>${esc(p.client)}, ${esc(p.year)}</span></div></a>`).join("")}</section>${foot()}`;
+  // ---------- SELECTED WORK GRID ----------
+  function renderGrid() {
+    app.innerHTML = brand() + `<section class="work-grid"><h2>Selected Work</h2><div class="stack">${PROJECTS.map(p => `<a class="thumb" href="#/${p.slug}">
+      <div class="frame"><img src="${p.cover}" alt="${esc(p.title)}" loading="lazy" style="object-position:${p.pos || "center"}">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ""}
+      <div class="cap"><div><h3>${esc(p.title)}</h3><span>${esc(p.scope)}</span></div><span>${esc(p.year)}</span></div></div>
+    </a>`).join("")}</div></section>${foot()}`;
     reveals();
-    // the thumb in the middle of the screen plays its loop
-    const mid = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector("video"); if (!v) return; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().then(() => v.classList.add("on")).catch(() => {}); } else { v.pause(); v.classList.remove("on"); } }), { rootMargin: "-35% 0px -35% 0px" });
-    app.querySelectorAll(".stack .thumb").forEach(t => mid.observe(t));
-    cleanup.push(() => mid.disconnect());
+    const thumbs = [...app.querySelectorAll(".stack .thumb")];
+    const play = thumb => {
+      const v = thumb.querySelector("video");
+      if (!v) return;
+      if (!v.src) v.src = v.dataset.src;
+      v.play().then(() => { if (!v.paused) v.classList.add("on"); }).catch(() => {});
+    };
+    const pause = thumb => {
+      const v = thumb.querySelector("video");
+      if (v) { v.pause(); v.classList.remove("on"); }
+    };
+    if (fine) {
+      thumbs.forEach(thumb => {
+        on(thumb, "mouseenter", () => play(thumb));
+        on(thumb, "mouseleave", () => pause(thumb));
+        on(thumb, "focus", () => play(thumb));
+        on(thumb, "blur", () => pause(thumb));
+      });
+    } else {
+      const mid = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : pause(e.target)), { rootMargin: "-35% 0px -35% 0px" });
+      thumbs.forEach(t => mid.observe(t));
+      cleanup.push(() => mid.disconnect());
+    }
+    cleanup.push(() => thumbs.forEach(pause));
   }
 
   // ---------- LIST: the row crossing the screen opens and shows its name ----------
@@ -256,7 +198,7 @@
     const p = PROJECTS.find(x => x.slug === slug);
     if (slug === "about") renderAbout();
     else if (p) renderProject(p);
-    else { document.title = "RIBAS — Creative Director & Brand Design"; list ? renderList() : deckOK() ? renderDeck() : renderStack(); }
+    else { document.title = "RIBAS — Creative Director & Brand Design"; list ? renderList() : renderGrid(); }
     loading();
     lenis?.resize();
     last = slug;
@@ -273,7 +215,7 @@
 
   toggle.addEventListener("click", () => {
     const list = !root.classList.contains("view-list");
-    try { localStorage.setItem("rb-view", list ? "list" : "grid"); } catch (e) {}
+    try { localStorage.setItem("rb-work-view", list ? "list" : "grid"); } catch (e) {}
     app.classList.add("vswap-out");
     setTimeout(() => {
       root.classList.toggle("view-list", list); render();
@@ -282,25 +224,19 @@
     }, 280);
   });
   addEventListener("hashchange", route);
-  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { const s = location.hash.replace(/^#\/?/, ""); if (!s && !root.classList.contains("view-list") && !!app.querySelector(".deck") !== deckOK()) render(); }, 200); });
 
-  // custom cursor: thin cross that grows over links; caption trails it over the deck
+  // custom cursor: thin cross that grows over links
   if (fine) {
     const c = document.createElement("div"); c.className = "cur"; c.innerHTML = '<i class="xh"></i>';
-    document.body.append(c, cap); root.classList.add("has-cur");
-    let x = -100, y = -100, cx = -100, cy = -100, raf = 0, capLoop = 0;
+    document.body.append(c); root.classList.add("has-cur");
+    let x = -100, y = -100, raf = 0;
     const draw = () => { raf = 0; c.style.transform = `translate3d(${x - 12.5}px,${y - 13.5}px,0)`; };
-    const trail = () => { cx += (x - cx) * .12; cy += (y - cy) * .12; cap.style.transform = `translate3d(${cx}px,${cy + 26}px,0) translateX(-50%)`; capLoop = Math.abs(x - cx) + Math.abs(y - cy) > .3 ? requestAnimationFrame(trail) : 0; };
     addEventListener("mousemove", e => {
       x = e.clientX; y = e.clientY; c.classList.add("on");
       c.classList.toggle("link", !!e.target.closest("a,button"));
-      requestAnimationFrame(() => {
-        if (deckHot) { cap.textContent = deckHot.dataset.cap; cap.classList.add("on"); c.classList.remove("link"); } else cap.classList.remove("on");
-      });
-      if (!capLoop) capLoop = requestAnimationFrame(trail);
       if (!raf) raf = requestAnimationFrame(draw);
     }, { passive: true });
-    document.addEventListener("mouseleave", () => { c.classList.remove("on"); cap.classList.remove("on"); });
+    document.addEventListener("mouseleave", () => { c.classList.remove("on"); });
   }
 
   render();

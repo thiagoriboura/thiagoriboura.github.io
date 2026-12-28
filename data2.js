@@ -132,9 +132,13 @@ PROJECTS.unshift({
   ],
   media: media([
     { ...full("https://player.vimeo.com/video/1253267184"), embedTitle: "Episode 1 – Meet Michael" },
+    "media/bad-generations/michael-interview.webp", "media/bad-generations/michael-hand.webp",
     { ...full("https://player.vimeo.com/video/1255455345"), embedTitle: "Episode 2 – Meet Milo" },
+    "media/bad-generations/milo-cover.webp", "media/bad-generations/milo-variant.webp",
     { ...full("https://player.vimeo.com/video/1257046989"), embedTitle: "Episode 3 – Meet Sarah" },
-    { ...full("https://player.vimeo.com/video/1257570151"), embedTitle: "Episode 4 – Meet Oliver" }
+    "media/bad-generations/sarah-interview.webp", "media/bad-generations/sarah-eye.webp",
+    { ...full("https://player.vimeo.com/video/1257570151"), embedTitle: "Episode 4 – Meet Oliver" },
+    "media/bad-generations/oliver-interview.webp", "media/bad-generations/oliver-tails.webp"
   ])
 });
 
