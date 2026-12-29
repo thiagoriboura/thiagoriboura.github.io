@@ -122,7 +122,7 @@ PROJECTS.unshift(...PROJECTS.splice(PROJECTS.findIndex(p => p.slug === "citroen-
 PROJECTS.unshift({
   slug: "bad-generations", title: "BAD GENERATIONS", client: "Human Academy", year: "2026",
   scope: "Mockumentary · AI filmmaking", role: "Creative Direction · AI Production · Editing",
-  cover: "media/bad-generations/milo-cover.webp",
+  cover: "media/bad-generations/milo-cover.webp", loop: "media/bad-generations/hover.mp4",
   intro: "A four-part mockumentary series about rejected AI characters.",
   text: [
     ["", "BAD GENERATIONS is a four-episode mockumentary series about AI-generated characters who get one last interview before they are deleted. The four episodes introduce Michael, Milo, Sarah and Oliver. Michael was made for a bank campaign until someone noticed his extra finger. Milo was cast in a children's film, but his appearance keeps changing between scenes. Sarah is overlooked for a campaign because of a small visual difference. Oliver, a dog created to be the perfect good boy, finds an unexpected chance to go home."],
@@ -145,7 +145,7 @@ PROJECTS.unshift({
 PROJECTS.splice(1, 0, {
   slug: "casio-daft-punk", title: "CASIO × DAFT PUNK", client: "Spec collaboration", year: "2026",
   scope: "Product Concept · Art Direction · Short Film", role: "Creative Direction · Product Design · AI Filmmaking · Editing",
-  cover: "media/casio-daft-punk/cover.webp",
+  cover: "media/casio-daft-punk/cover.webp", loop: "media/casio-daft-punk/hover.mp4",
   intro: "TIME HAS A BEAT. A fictional digital watch reimagined as an instrument for making music.",
   text: [
     ["", "TIME HAS A BEAT imagines a collaboration between Casio and Daft Punk. The BEAT-01 is a fictional digital watch built around a simple idea: what if you could play time? The familiar LCD becomes a tempo display, and four physical buttons turn the watch into a pocket sequencer."],
