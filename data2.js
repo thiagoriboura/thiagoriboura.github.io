@@ -122,7 +122,7 @@ PROJECTS.unshift(...PROJECTS.splice(PROJECTS.findIndex(p => p.slug === "citroen-
 PROJECTS.unshift({
   slug: "bad-generations", title: "BAD GENERATIONS", client: "Human Academy", year: "2026",
   scope: "Mockumentary · AI filmmaking", role: "Creative Direction · AI Production · Editing",
-  cover: "media/bad-generations/milo-cover.webp", loop: "media/bad-generations/hover.mp4",
+  cover: "media/bad-generations/milo-cover.webp", loop: "media/bad-generations/hover-characters.mp4",
   intro: "A four-part mockumentary series about rejected AI characters.",
   text: [
     ["", "BAD GENERATIONS is a four-episode mockumentary series about AI-generated characters who get one last interview before they are deleted. The four episodes introduce Michael, Milo, Sarah and Oliver. Michael was made for a bank campaign until someone noticed his extra finger. Milo was cast in a children's film, but his appearance keeps changing between scenes. Sarah is overlooked for a campaign because of a small visual difference. Oliver, a dog created to be the perfect good boy, finds an unexpected chance to go home."],
